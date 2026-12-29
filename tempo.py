@@ -427,5 +427,20 @@ class Tempo(ctk.CTk):
     def quit_app(self):
         self.save(); self.destroy()
 
+def main():
+    # Started from the .bat: reopen without a console so the black window can close.
+    exe = sys.executable
+    quiet = os.path.join(os.path.dirname(exe), "pythonw.exe")
+    if WIN and os.path.basename(exe).lower() == "python.exe" and os.path.exists(quiet):
+        import subprocess
+        subprocess.Popen([quiet, os.path.abspath(__file__)], cwd=HERE)
+        return
+    try:
+        Tempo().mainloop()
+    except Exception:
+        if not WIN: raise
+        import traceback          # no console to print to, so show a box
+        ctypes.windll.user32.MessageBoxW(0, traceback.format_exc(), "Tempo error", 0x10)
+
 if __name__ == "__main__":
-    Tempo().mainloop()
+    main()
